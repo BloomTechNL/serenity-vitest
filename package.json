@@ -1,6 +1,6 @@
 {
   "name": "@bloom-group/serenity-vitest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Serenity/JS test runner adapter for Vitest: Screenplay Pattern support and Serenity/JS reporting (Serenity BDD, console reporter, ...) for Vitest test suites",
   "keywords": [
     "serenity-js",

@@ -146,6 +146,19 @@ describe('SerenityReporterForVitest', () => {
             expect(reports[0].testSteps[0].children[0].description).toContain('Alice ensures that');
         });
 
+        it('attaches photos taken in the worker to the step they belong to', () => {
+            const reportDir = path.join(run.outputDir, 'serenity');
+            const report = fs.readdirSync(reportDir)
+                .filter(file => file.endsWith('.json'))
+                .map(file => JSON.parse(fs.readFileSync(path.join(reportDir, file), 'utf8')))
+                .find(r => r.title === 'greets the world');
+
+            const step = report.testSteps[1];
+            expect(step.description).toBe('Alice takes a photo');
+            expect(step.screenshots).toHaveLength(1);
+            expect(fs.existsSync(path.join(reportDir, step.screenshots[0].screenshot))).toBe(true);
+        });
+
         it('works alongside the console reporter', () => {
             expect(run.output).toContain('Execution Summary');
             expect(run.output).toMatch(/Greeting:\s+1 failed, 1 successful, 2 total/);
